@@ -7,6 +7,7 @@ import hogwarts.data.Student;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class App
@@ -36,27 +37,48 @@ public class App
 
         try
         {
-            File file = new File("students.cvs");
+            File file = new File("students.csv");
             Scanner scan = new Scanner(file);
-            scan.useDelimiter(";\n");
-            String header = scan.nextLine(); // Skip header row
-            System.out.println("File contains: " + file.getName());
+            scan.useDelimiter("[;\n]");
+
+            if (scan.hasNextLine())
+            {
+                scan.nextLine(); // Skip header
+            }
 
             while (scan.hasNext())
             {
-                String name = scan.next();
-                String house = scan.next();
-                int age = Integer.parseInt(scan.next());
+                String name = scan.next().trim();
+                String houseName = scan.next().trim();
+                int age = Integer.parseInt(scan.next().trim());
 
-                Student student = new Student(name, house, age);
+                House house = null;
+                for (House h : houses)
+                {
+                    if (h.getName().equalsIgnoreCase(houseName))
+                    {
+                        house = h;
+                        break;
+                    }
+                }
 
-                students.add(student);
+                if (house != null)
+                {
+                    students.add(new Student(name, house, age));
+                } else
+                {
+                    System.out.println("Unknown house '" + houseName + "' for student " + name);
+                }
             }
         } catch (FileNotFoundException e)
         {
-           System.out.println("File not found.");
+            System.out.println("File not found.");
+        } catch (NoSuchElementException | NumberFormatException e)
+        {
+            System.out.println("Invalid student data format. Check the CSV file.");
         }
     }
+
 
     private static void showMenu()
     {
