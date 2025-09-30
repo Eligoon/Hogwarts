@@ -27,12 +27,12 @@ public class App
         showMenu();
     }
 
-    private void loadStudents()
+    private static void loadStudents()
     {
         students.add(new Student("Harry Potter", houses.get(0), 11));
     }
 
-    private void showMenu()
+    private static void showMenu()
     {
         TextUI ui = new TextUI();
 
@@ -66,7 +66,7 @@ public class App
         }
     }
 
-    private void listAllStudents()
+    private static void listAllStudents()
     {
         if (students.isEmpty())
         {
@@ -82,7 +82,7 @@ public class App
         }
     }
 
-    private void createNewStudent()
+    private static void createNewStudent()
     {
         TextUI ui = new TextUI();
 
