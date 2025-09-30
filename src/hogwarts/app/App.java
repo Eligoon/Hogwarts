@@ -51,7 +51,7 @@ public class App
             switch (choice)
             {
                 case 0:
-                    System.out.println("Exiting program. Goodbye!");
+                    System.out.println("Exiting program.");
                     System.exit(0);
                     break;
                 case 1:
