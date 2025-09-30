@@ -5,7 +5,9 @@ import hogwarts.data.House;
 import hogwarts.data.Student;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class App
 {
@@ -32,9 +34,25 @@ public class App
         houses.add(new House("Ravenclaw"));
         houses.add(new House("Slytherin"));
 
-        File file = new File(studentnames.txt);
+        try
+        {
+            File file = new File("studentnames.txt");
+            Scanner scan = new Scanner(file);
+            System.out.println("File contains: " + file.getName());
 
-        students.add(new Student("Harry Potter", houses.get(0), 11));
+            while (scan.hasNextLine())
+            {
+                String name = scan.nextLine();
+                System.out.println(name);
+            }
+
+        } catch (FileNotFoundException e)
+        {
+            throw new RuntimeException(e);
+        }
+    }
+
+        //students.add(new Student("Harry Potter", houses.get(0), 11));
     }
 
     private static void showMenu()
