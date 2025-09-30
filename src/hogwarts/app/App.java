@@ -39,18 +39,12 @@ public class App
             File file = new File("studentnames.txt");
             Scanner scan = new Scanner(file);
             System.out.println("File contains: " + file.getName());
-
-            while (scan.hasNextLine())
-            {
-                String name = scan.nextLine();
-                System.out.println(name);
-            }
-
+            String name = scan.nextLine();
+            System.out.println(name);
         } catch (FileNotFoundException e)
         {
             throw new RuntimeException(e);
         }
-    }
 
         //students.add(new Student("Harry Potter", houses.get(0), 11));
     }
