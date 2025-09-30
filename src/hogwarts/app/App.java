@@ -4,6 +4,7 @@ import hogwarts.app.ui.TextUI;
 import hogwarts.data.House;
 import hogwarts.data.Student;
 
+import java.io.File;
 import java.util.ArrayList;
 
 public class App
@@ -31,6 +32,7 @@ public class App
         houses.add(new House("Ravenclaw"));
         houses.add(new House("Slytherin"));
 
+        File file = new File(studentnames.txt);
 
         students.add(new Student("Harry Potter", houses.get(0), 11));
     }
