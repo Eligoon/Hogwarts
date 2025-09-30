@@ -36,15 +36,19 @@ public class App
 
         try
         {
-            File file = new File("C:\\Users\\Eligoon\\IdeaProjects\\Hogwarts\\studentnames");
+            File file = new File("students.cvs");
             Scanner scan = new Scanner(file);
+            scan.useDelimiter(";\n");
+            String header = scan.nextLine(); // Skip header row
             System.out.println("File contains: " + file.getName());
 
             while (scan.hasNext())
             {
-                String name = scan.nextLine();
+                String name = scan.next();
+                String house = scan.next();
+                int age = Integer.parseInt(scan.next());
 
-                Student student = new Student(name, houses.get(3), 11);
+                Student student = new Student(name, house, age);
 
                 students.add(student);
             }
@@ -52,8 +56,6 @@ public class App
         {
            System.out.println("File not found.");
         }
-
-        //students.add(new Student("Harry Potter", houses.get(0), 11));
     }
 
     private static void showMenu()
