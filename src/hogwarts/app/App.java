@@ -14,10 +14,7 @@ public class App
 
     public App()
     {
-        houses.add(new House("Gryffindor"));
-        houses.add(new House("Hufflepuff"));
-        houses.add(new House("Ravenclaw"));
-        houses.add(new House("Slytherin"));
+
     }
 
     public static void start()
@@ -29,6 +26,12 @@ public class App
 
     private static void loadStudents()
     {
+        houses.add(new House("Gryffindor"));
+        houses.add(new House("Hufflepuff"));
+        houses.add(new House("Ravenclaw"));
+        houses.add(new House("Slytherin"));
+
+
         students.add(new Student("Harry Potter", houses.get(0), 11));
     }
 
