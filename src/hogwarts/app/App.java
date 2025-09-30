@@ -36,14 +36,21 @@ public class App
 
         try
         {
-            File file = new File("studentnames.txt");
+            File file = new File("C:\\Users\\Eligoon\\IdeaProjects\\Hogwarts\\studentnames");
             Scanner scan = new Scanner(file);
             System.out.println("File contains: " + file.getName());
-            String name = scan.nextLine();
-            System.out.println(name);
+
+            while (scan.hasNext())
+            {
+                String name = scan.nextLine();
+
+                Student student = new Student(name, houses.get(3), 11);
+
+                students.add(student);
+            }
         } catch (FileNotFoundException e)
         {
-            throw new RuntimeException(e);
+           System.out.println("File not found.");
         }
 
         //students.add(new Student("Harry Potter", houses.get(0), 11));
