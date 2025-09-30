@@ -1,0 +1,111 @@
+package hogwarts.app;
+
+import hogwarts.app.ui.TextUI;
+import hogwarts.data.House;
+import hogwarts.data.Student;
+
+import java.util.ArrayList;
+
+public class App
+{
+
+    private static ArrayList<Student> students = new ArrayList<>();
+    private static ArrayList<House> houses = new ArrayList<>();
+
+    public App()
+    {
+        houses.add(new House("Gryffindor"));
+        houses.add(new House("Hufflepuff"));
+        houses.add(new House("Ravenclaw"));
+        houses.add(new House("Slytherin"));
+    }
+
+    public static void start()
+    {
+        System.out.println("Welcome to platform 9 3/4.");
+        loadStudents();
+        showMenu();
+    }
+
+    private void loadStudents()
+    {
+        students.add(new Student("Harry Potter", houses.get(0), 11));
+    }
+
+    private void showMenu()
+    {
+        TextUI ui = new TextUI();
+
+        ArrayList<String> options = new ArrayList<>();
+        options.add("Exit program");
+        options.add("List all students");
+        options.add("Create new student");
+
+        while (true)
+        {
+            System.out.println("""
+                    Student Menu
+                    ------------
+                    """);
+            int choice = ui.promptInt(options);
+            switch (choice)
+            {
+                case 0:
+                    System.out.println("Exiting program. Goodbye!");
+                    System.exit(0);
+                    break;
+                case 1:
+                    listAllStudents();
+                    break;
+                case 2:
+                    createNewStudent();
+                    break;
+                default:
+                    System.out.println("Invalid choice, try again.");
+            }
+        }
+    }
+
+    private void listAllStudents()
+    {
+        if (students.isEmpty())
+        {
+            System.out.println("No students found.");
+            return;
+        }
+
+        System.out.println("List of students:");
+        for (Student s : students)
+        {
+            System.out.printf("Name: %s, House: %s, Age: %d%n",
+                    s.getName(), s.getHouse().getName(), s.getAge());
+        }
+    }
+
+    private void createNewStudent()
+    {
+        TextUI ui = new TextUI();
+
+        System.out.print("Enter student name: ");
+        String name = ui.promptString();
+
+
+        System.out.println("Choose a house:");
+        ArrayList<String> houseOptions = new ArrayList<>();
+        for (House h : houses)
+        {
+            houseOptions.add(h.getName());
+        }
+        int houseChoice = ui.promptInt(houseOptions);
+        House house = houses.get(houseChoice);
+
+        System.out.print("Enter student age: ");
+        int age = ui.promptInt();
+
+
+        Student newStudent = new Student(name, house, age);
+        students.add(newStudent);
+
+        System.out.println("Student created successfully.");
+    }
+}
