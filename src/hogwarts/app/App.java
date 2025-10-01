@@ -125,8 +125,7 @@ public class App
         System.out.println("List of students:");
         for (Student s : students)
         {
-            System.out.printf("Name: %s, House: %s, Age: %d%n",
-                    s.getName(), s.getHouse().getName(), s.getAge());
+            System.out.printf("Name: %s, House: %s, Age: %d%n", s.getName(), s.getHouse(), s.getAge());
         }
     }
 
