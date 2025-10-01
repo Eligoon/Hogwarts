@@ -6,6 +6,7 @@ import hogwarts.data.Student;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -100,6 +101,7 @@ public class App
             {
                 case 0:
                     System.out.println("Exiting program.");
+                    saveStudents();
                     System.exit(0);
                     break;
                 case 1:
@@ -155,4 +157,39 @@ public class App
 
         System.out.println("Student created successfully.");
     }
+
+    private static void saveStudents()
+    {
+        Scanner scan = new Scanner(System.in);
+        boolean tryToSave = true;
+        System.out.println("Saving students");
+
+        while (tryToSave)
+        {
+            try
+            {
+                File file = new File("students.csv");
+                PrintStream output = new PrintStream(file);
+                output.println("name;house;age");
+                for (Student s : students)
+                {
+                    output.printf("%s;%s;%d%n", s.getName(), s.getHouse(), s.getAge());
+                }
+                System.out.println("Students saved successfully!");
+                tryToSave = false;
+            } catch (FileNotFoundException e)
+            {
+                System.out.println("Could not save file. Do you want to try again?\n0) Yes\n1) No");
+
+                String input = scan.nextLine().trim();
+                if (!input.equals("0"))
+                {
+                    tryToSave = false;
+                }
+            }
+
+        }
+    }
+
+
 }
