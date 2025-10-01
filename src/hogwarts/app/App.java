@@ -39,7 +39,7 @@ public class App
         {
             File file = new File("students.csv");
             Scanner scan = new Scanner(file);
-            scan.useDelimiter("[;\n]");
+            scan.useDelimiter("[;\r\n]+");
 
             if (scan.hasNextLine())
             {
