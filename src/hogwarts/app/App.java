@@ -292,6 +292,9 @@ public class App
 
     private static void selectStudentBySearch()
     {
+        // TASK 7 (where I've come to)
+        TextUI ui = new TextUI();
+        String searchFor = ui.promptString();
 
         System.out.println("You have picked by search");
     }
