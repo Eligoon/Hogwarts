@@ -111,22 +111,21 @@ public class App
         ArrayList<String> menuOptions = new ArrayList<>();
         menuOptions.add("List all students");
         menuOptions.add("Create new student");
-        menuOptions.add("Exit program");
 
         while (true)
         {
-            // Show the menu header
-            System.out.println("""
-                    Student Menu
-                    ------------
-                    """);
-
-            // Prompt user for input using TextUI (returns 1-based index)
-            int choice = ui.promptInt(menuOptions);
+            // Prompt user for input using TextUI
+            int choice = ui.promptMenu("Student Menu", menuOptions, true);
 
             // Handle the menu choice
             switch (choice)
             {
+                case 0:
+                    // Exit the program safely after saving data
+                    System.out.println("Exiting program.");
+                    saveStudents();
+                    System.exit(0);
+                    break;
                 case 1:
                     listAllStudents(); // Show all students
                     break;
@@ -134,11 +133,6 @@ public class App
                     createNewStudent(); // Create a new student
                     break;
                 case 3:
-                    // Exit the program safely after saving data
-                    System.out.println("Exiting program.");
-                    saveStudents();
-                    System.exit(0);
-                    break;
                 default:
                     // If the input doesn't match a valid option
                     System.out.println("Invalid choice, try again.");
@@ -182,7 +176,7 @@ public class App
         }
 
         // Get the user's choice (returns index)
-        int houseChoice = ui.promptInt(houseOptions);
+        int houseChoice = ui.promptMenuOptions(houseOptions, false);
         House house = houses.get(houseChoice);
 
         // Ask for age

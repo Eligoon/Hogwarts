@@ -8,45 +8,55 @@ public class TextUI
     // Scanner object to read user input from the console
     private Scanner scan = new Scanner(System.in);
 
-    // Displays a numbered menu and prompts the user to choose an option.
-    // menuOptions List of menu option strings to display
-    public int promptInt(ArrayList<String> menuOptions)
+    // Displays a numbered menu and optionally includes a "0) Exit" option.
+    // Prompts the user to select one of the options by entering a number.
+    // Returns the selected option number (0 if "Exit program" is chosen, and it's enabled).
+    public int promptMenuOptions(ArrayList<String> menuOptions, boolean includeExitOption)
     {
-        int choice = -1; // Store user's choice (starts as invalid)
+        int choice = -1; // Stores the user's input. Initialized to an invalid value to enter the loop.
 
-        // Keep asking until the user enters a valid number between 1 and menuOptions.size()
-        while (choice < 1 || choice > menuOptions.size())
+        // Determine the minimum valid choice number.
+        // If includeExitOption is true, user can enter 0 (for Exit); otherwise, minimum is 1.
+        int minChoice = includeExitOption ? 0 : 1;
+
+        // Repeat the prompt until a valid number within the allowed range is entered
+        while (choice < minChoice || choice > menuOptions.size())
         {
-            // Show the menu options, starting from 1
+            // If Exit is allowed, show the "0) Exit" option
+            if (includeExitOption)
+            {
+                System.out.println("0) Exit program");
+            }
+
+            // Display the menu options starting from 1 (user-friendly numbering)
             for (int i = 0; i < menuOptions.size(); i++)
             {
-                // Display index + 1 to make it user-friendly (1-based)
                 System.out.println((i + 1) + ") " + menuOptions.get(i));
             }
 
-            // Prompt the user to enter a number between 1 and the number of options
-            System.out.print("Enter choice (1-" + menuOptions.size() + "): ");
-            String input = scan.nextLine();
+            // Prompt the user to enter a choice
+            System.out.print("Enter choice: ");
+            String input = scan.nextLine(); // Read user input as a string
 
             try
             {
-                // Try to convert the input to an integer
+                // Try to parse the input into an integer
                 choice = Integer.parseInt(input);
 
-                // If the number is outside the valid range, show an error and retry
-                if (choice < 1 || choice > menuOptions.size())
+                // Check if the choice is outside the allowed range
+                if (choice < minChoice || choice > menuOptions.size())
                 {
-                    System.out.println("Invalid choice, try again.");
+                    System.err.println("Invalid choice, try again.");
                 }
             }
             catch (NumberFormatException e)
             {
-                // If input isn't a valid number (e.g. "abc"), show an error
-                System.out.println("Invalid input, enter a number.");
+                // If the input wasn't a valid integer (e.g., letters or symbols), show an error
+                System.err.println("Invalid input, enter a number.");
             }
         }
 
-        // Return the number the user entered
+        // Return the user's valid choice
         return choice;
     }
 
@@ -74,22 +84,28 @@ public class TextUI
 
                 // Check if the number is non-negative
                 if (num < 0) {
-                    System.out.println("Please enter a non-negative number.");
+                    System.err.println("Please enter a non-negative number.");
                 }
             }
             catch (NumberFormatException e)
             {
                 // If input wasn't a valid number
-                System.out.println("Invalid input, enter a number.");
+                System.err.println("Invalid input, enter a valid number.");
             }
         }
 
         return num; // Return the valid number
     }
 
-    public int promptMenu(String menuHeading, ArrayList<String> menuOptions)
+    public int promptMenu(String menuHeading, ArrayList<String> menuOptions, boolean endWithZero)
     {
-        return 0; // Not implemented yet
+        // Show the menu header
+        System.out.println("""
+                    Student Menu
+                    ------------
+                    """);
+
+        return promptMenuOptions(menuOptions, true);
     }
 }
 
