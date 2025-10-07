@@ -109,9 +109,9 @@ public class App
 
         // Define menu options
         ArrayList<String> menuOptions = new ArrayList<>();
-        menuOptions.add("Exit program");           // option 1
-        menuOptions.add("List all students");      // option 2
-        menuOptions.add("Create new student");     // option 3
+        menuOptions.add("List all students");
+        menuOptions.add("Create new student");
+        menuOptions.add("Exit program");
 
         while (true)
         {

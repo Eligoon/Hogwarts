@@ -12,40 +12,42 @@ public class TextUI
     // menuOptions List of menu option strings to display
     public int promptInt(ArrayList<String> menuOptions)
     {
-        int choice = -1; // Store the user's choice (initialized as invalid)
+        int choice = -1; // Store user's choice (starts as invalid)
 
-        while (choice < 0)
+        // Keep asking until the user enters a valid number between 1 and menuOptions.size()
+        while (choice < 1 || choice > menuOptions.size())
         {
-            // Print each menu option with an index (starting from 0)
+            // Show the menu options, starting from 1
             for (int i = 0; i < menuOptions.size(); i++)
             {
-                System.out.println(i + ") " + menuOptions.get(i));
+                // Display index + 1 to make it user-friendly (1-based)
+                System.out.println((i + 1) + ") " + menuOptions.get(i));
             }
 
-            // Prompt user for input
-            System.out.print("Enter choice: ");
+            // Prompt the user to enter a number between 1 and the number of options
+            System.out.print("Enter choice (1-" + menuOptions.size() + "): ");
             String input = scan.nextLine();
 
             try
             {
-                // Try converting the input to an integer
+                // Try to convert the input to an integer
                 choice = Integer.parseInt(input);
 
-                // Validate that the choice is within the valid range
-                if (choice < 0 || choice >= menuOptions.size())
+                // If the number is outside the valid range, show an error and retry
+                if (choice < 1 || choice > menuOptions.size())
                 {
                     System.out.println("Invalid choice, try again.");
-                    choice = -1; // Reset to invalid if out of bounds
                 }
             }
             catch (NumberFormatException e)
             {
-                // If input wasn't a valid number
+                // If input isn't a valid number (e.g. "abc"), show an error
                 System.out.println("Invalid input, enter a number.");
             }
         }
 
-        return choice; // Return the valid user choice
+        // Return the number the user entered
+        return choice;
     }
 
     // Prompts the user for a line of text and returns it.
