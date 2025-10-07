@@ -13,24 +13,33 @@ import java.util.Scanner;
 
 public class App
 {
-
+    // A list to hold all students loaded or created during the program
     private static ArrayList<Student> students = new ArrayList<>();
+
+    // A list to hold the four houses (Gryffindor, etc.)
     private static ArrayList<House> houses = new ArrayList<>();
 
+    // Constructor (currently empty, but needed for completeness)
     public App()
     {
-
     }
 
+    // The main entry point for the application logic
     public static void start()
     {
         System.out.println("Welcome to platform 9 3/4.");
+
+        // Load students from file and initialize houses
         loadStudents();
+
+        // Start the main menu loop
         showMenu();
     }
 
+    // Loads student data from a CSV file and populates the students list
     private static void loadStudents()
     {
+        // Initialize the four known houses
         houses.add(new House("Gryffindor"));
         houses.add(new House("Hufflepuff"));
         houses.add(new House("Ravenclaw"));
@@ -38,21 +47,27 @@ public class App
 
         try
         {
+            // Open the CSV file
             File file = new File("students.csv");
             Scanner scan = new Scanner(file);
+
+            // Define the delimiter: ; and line breaks
             scan.useDelimiter("[;\r\n]+");
 
+            // Skip the header line if it exists
             if (scan.hasNextLine())
             {
-                scan.nextLine(); // Skip header
+                scan.nextLine();
             }
 
+            // Read the file data line by line
             while (scan.hasNext())
             {
                 String name = scan.next().trim();
                 String houseName = scan.next().trim();
                 int age = Integer.parseInt(scan.next().trim());
 
+                // Find the matching house object by name
                 House house = null;
                 for (House h : houses)
                 {
@@ -63,67 +78,85 @@ public class App
                     }
                 }
 
+                // If a valid house was found, create a Student and add to list
                 if (house != null)
                 {
                     students.add(new Student(name, house, age));
-                } else
+                }
+                else
                 {
+                    // Show warning if the house name is unknown
                     System.out.println("Unknown house '" + houseName + "' for student " + name);
                 }
             }
-        } catch (FileNotFoundException e)
+        }
+        catch (FileNotFoundException e)
         {
+            // Handle the case where the file does not exist
             System.out.println("File not found.");
-        } catch (NoSuchElementException | NumberFormatException e)
+        }
+        catch (NoSuchElementException | NumberFormatException e)
         {
+            // Handle incorrect or corrupt data format in the file
             System.out.println("Invalid student data format. Check the CSV file.");
         }
     }
 
-
+    // Displays a menu and reacts to user choices in a loop
     private static void showMenu()
     {
-        TextUI ui = new TextUI();
+        TextUI ui = new TextUI(); // UI helper class for input/output
 
-        ArrayList<String> options = new ArrayList<>();
-        options.add("Exit program");
-        options.add("List all students");
-        options.add("Create new student");
+        // Define menu options
+        ArrayList<String> menuOptions = new ArrayList<>();
+        menuOptions.add("Exit program");           // option 1
+        menuOptions.add("List all students");      // option 2
+        menuOptions.add("Create new student");     // option 3
 
         while (true)
         {
+            // Show the menu header
             System.out.println("""
                     Student Menu
                     ------------
                     """);
-            int choice = ui.promptInt(options);
+
+            // Prompt user for input using TextUI (returns 1-based index)
+            int choice = ui.promptInt(menuOptions);
+
+            // Handle the menu choice
             switch (choice)
             {
-                case 0:
+                case 1:
+                    listAllStudents(); // Show all students
+                    break;
+                case 2:
+                    createNewStudent(); // Create a new student
+                    break;
+                case 3:
+                    // Exit the program safely after saving data
                     System.out.println("Exiting program.");
                     saveStudents();
                     System.exit(0);
                     break;
-                case 1:
-                    listAllStudents();
-                    break;
-                case 2:
-                    createNewStudent();
-                    break;
                 default:
+                    // If the input doesn't match a valid option
                     System.out.println("Invalid choice, try again.");
             }
         }
     }
 
+    // Prints out all students in the system
     private static void listAllStudents()
     {
         if (students.isEmpty())
         {
+            // No students to list
             System.out.println("No students found.");
             return;
         }
 
+        // Print all students' details
         System.out.println("List of students:");
         for (Student s : students)
         {
@@ -131,65 +164,78 @@ public class App
         }
     }
 
+    // Creates a new student by prompting the user for details
     private static void createNewStudent()
     {
-        TextUI ui = new TextUI();
+        TextUI ui = new TextUI(); // For user input
 
+        // Ask for name
         System.out.print("Enter student name: ");
         String name = ui.promptString();
 
-
+        // Ask the user to choose a house
         System.out.println("Choose a house:");
         ArrayList<String> houseOptions = new ArrayList<>();
         for (House h : houses)
         {
             houseOptions.add(h.getName());
         }
+
+        // Get the user's choice (returns index)
         int houseChoice = ui.promptInt(houseOptions);
         House house = houses.get(houseChoice);
 
+        // Ask for age
         System.out.print("Enter student age: ");
         int age = ui.promptInt();
 
-
+        // Create and store the new student
         Student newStudent = new Student(name, house, age);
         students.add(newStudent);
 
         System.out.println("Student created successfully.");
     }
 
+    // Saves all students back into the CSV file
     private static void saveStudents()
     {
         Scanner scan = new Scanner(System.in);
         boolean tryToSave = true;
+
         System.out.println("Saving students");
 
         while (tryToSave)
         {
             try
             {
+                // Open the file for writing
                 File file = new File("students.csv");
                 PrintStream output = new PrintStream(file);
+
+                // Write CSV header
                 output.println("name;house;age");
+
+                // Write each student's data
                 for (Student s : students)
                 {
                     output.printf("%s;%s;%d%n", s.getName(), s.getHouse(), s.getAge());
                 }
+
                 System.out.println("Students saved successfully!");
-                tryToSave = false;
-            } catch (FileNotFoundException e)
+                tryToSave = false; // Stop retrying
+            }
+            catch (FileNotFoundException e)
             {
+                // If saving fails, ask the user whether to retry
                 System.out.println("Could not save file. Do you want to try again?\n0) Yes\n1) No");
 
                 String input = scan.nextLine().trim();
                 if (!input.equals("0"))
                 {
-                    tryToSave = false;
+                    tryToSave = false; // Stop retrying if user chooses "No"
                 }
             }
-
         }
     }
-
-
 }
+

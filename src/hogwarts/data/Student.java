@@ -2,11 +2,13 @@ package hogwarts.data;
 
 public class Student
 {
+    // Fields
     private String ID;
     private String name;
     private House house;
     private int age;
 
+    // Constructor
     public Student(String name, House house, int age)
     {
         this.name = name;

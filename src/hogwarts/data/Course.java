@@ -4,10 +4,12 @@ import java.util.ArrayList;
 
 public class Course
 {
+    // Fields
     private String name;
     private Teacher teacher;
     private ArrayList<Student> students = new ArrayList<>();
 
+    // Constructor
     public Course(String name, Teacher teacher)
     {
         this.name = name;
