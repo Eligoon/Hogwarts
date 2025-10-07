@@ -50,4 +50,9 @@ public class Student
     {
         this.age = age;
     }
+
+    @Override
+    public String toString() {
+        return "Name: " + name + ", House: " + house + ", age: " + age;
+    }
 }

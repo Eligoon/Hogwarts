@@ -8,57 +8,72 @@ public class TextUI
     // Scanner object to read user input from the console
     private Scanner scan = new Scanner(System.in);
 
-    // Displays a numbered menu and optionally includes a "0) Exit" option.
-    // Prompts the user to select one of the options by entering a number.
-    // Returns the selected option number (0 if "Exit program" is chosen, and it's enabled).
-    public int promptMenuOptions(ArrayList<String> menuOptions, boolean includeExitOption)
+     // Displays a numbered menu and prompts the user to select one of the options.
+     // The menu can optionally place the "Exit" option as the last item, numbered 0.
+     // If true, the last menu option is displayed as "0) Option".
+     // If false, options are numbered from 1 and up.
+    public int promptMenuOptions(ArrayList<String> menuOptions, boolean endWithZero)
     {
-        int choice = -1; // Stores the user's input. Initialized to an invalid value to enter the loop.
+        int choice = -1; // Initialize with an invalid value to ensure the loop runs at least once
 
-        // Determine the minimum valid choice number.
-        // If includeExitOption is true, user can enter 0 (for Exit); otherwise, minimum is 1.
-        int minChoice = includeExitOption ? 0 : 1;
-
-        // Repeat the prompt until a valid number within the allowed range is entered
-        while (choice < minChoice || choice > menuOptions.size())
+        // Repeat until the user enters a valid choice
+        while (true)
         {
-            // If Exit is allowed, show the "0) Exit program" option
-            if (includeExitOption)
-            {
-                System.out.println("0) Exit program");
-            }
-
-            // Display the menu options starting from 1
+            // Print the menu options
             for (int i = 0; i < menuOptions.size(); i++)
             {
-                System.out.println((i + 1) + ") " + menuOptions.get(i));
+                // Check if this is the last option AND we want it to appear as 0
+                if (endWithZero && i == menuOptions.size() - 1)
+                {
+                    // Print a blank line before the final option to separate it visually
+                    System.out.println();
+                    System.out.println("0) " + menuOptions.get(i)); // Number it as 0
+                }
+                else
+                {
+                    // Otherwise, print normally, starting from 1
+                    System.out.println((i + 1) + ") " + menuOptions.get(i));
+                }
             }
 
-            // Prompt the user to enter a choice
+            // Ask the user for input
             System.out.print("Enter choice: ");
-            String input = scan.nextLine(); // Read user input as a string
+            String input = scan.nextLine(); // Read input as string to safely handle invalid inputs
 
             try
             {
-                // Try to parse the input into an integer
+                // Try converting the input to an integer
                 choice = Integer.parseInt(input);
 
-                // Check if the choice is outside the allowed range
-                if (choice < minChoice || choice > menuOptions.size())
+                // Validate the input based on endWithZero setting
+                if (endWithZero)
                 {
-                    System.err.println("Invalid choice, try again.");
+                    // If the last option is numbered 0, valid choices are from 0 to menuOptions.size() - 1
+                    if (choice >= 0 && choice < menuOptions.size())
+                    {
+                        return choice; // Valid choice; return it
+                    }
                 }
+                else
+                {
+                    // Otherwise, valid choices are from 1 to menuOptions.size()
+                    if (choice >= 1 && choice <= menuOptions.size())
+                    {
+                        return choice; // Valid choice; return it
+                    }
+                }
+
+                // If we reach here, the number was outside the valid range
+                System.err.println("Invalid choice, try again.");
             }
             catch (NumberFormatException e)
             {
-                // If the input wasn't a valid integer (e.g., letters or symbols), show an error
+                // Handle the case where input wasn't a valid number (e.g. letters)
                 System.err.println("Invalid input, enter a number.");
             }
         }
-
-        // Return the user's valid choice
-        return choice;
     }
+
 
     // Prompts the user for a line of text and returns it.
     public String promptString()
@@ -100,12 +115,13 @@ public class TextUI
     public int promptMenu(String menuHeading, ArrayList<String> menuOptions, boolean endWithZero)
     {
         // Show the menu header
-        System.out.println("""
-                    Student Menu
+        System.out.println(menuHeading +
+                    """
+                    \n
                     ------------
                     """);
 
-        return promptMenuOptions(menuOptions, true);
+        return promptMenuOptions(menuOptions, endWithZero);
     }
 }
 

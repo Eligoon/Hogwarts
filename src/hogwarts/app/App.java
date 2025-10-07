@@ -7,6 +7,7 @@ import hogwarts.data.Student;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -113,6 +114,7 @@ public class App
         menuOptions.add("Create new student");
         menuOptions.add("Edit existing student");
         menuOptions.add("Delete student from list");
+        menuOptions.add("Exit program");
 
         while (true)
         {
@@ -136,8 +138,10 @@ public class App
                     break;
                 case 3:
                     editStudent();
+                    break;
                 case 4:
                     deleteStudent();
+                    break;
                 default:
                     // If the input doesn't match a valid option
                     System.out.println("Invalid choice, try again.");
@@ -246,7 +250,68 @@ public class App
     // Deletes a student from the CSV file
     private static void deleteStudent()
     {
+        TextUI ui = new TextUI(); // UI helper class for input/output
 
+        // Define menu options
+        ArrayList<String> menuOptions = new ArrayList<>();
+        menuOptions.add("Select student from list");
+        menuOptions.add("Search for student by name");
+
+        while (true)
+        {
+            // Prompt user for input using TextUI
+            int choice = ui.promptMenu("Delete student", menuOptions, false);
+
+            // Handle the menu choice
+            switch (choice)
+            {
+                case 1:
+                    // Return student selected
+                    Student studentToDelete = selectStudentFromList();
+
+                    // Remove student if found
+                    if (studentToDelete != null)
+                    {
+                        students.remove(studentToDelete);
+                        System.out.println("Student deleted: " + studentToDelete.getName());
+                    }
+                    else
+                    {
+                        System.out.println("No student selected.");
+                    }
+                    return; // Go out of delete student once deleted
+                case 2:
+                    selectStudentBySearch();
+                    return; // Go out of delete student once deleted
+                default:
+                    System.out.println("Invalid choice, try again.");
+            }
+        }
+    }
+
+
+    private static void selectStudentBySearch()
+    {
+
+        System.out.println("You have picked by search");
+    }
+
+    private static Student selectStudentFromList()
+    {
+        TextUI ui = new TextUI();
+        ArrayList<String> studentNames = new ArrayList<>();
+        for (Student s : students)
+        {
+            studentNames.add(s.getName());
+        }
+
+        int studentIndex = ui.promptMenu("Students to delete", studentNames, false)-1;
+
+        Student selected = students.get(studentIndex);
+
+        System.out.println("You picked: " + selected.getName());
+
+        return selected;
     }
 }
 
