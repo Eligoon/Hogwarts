@@ -22,13 +22,13 @@ public class TextUI
         // Repeat the prompt until a valid number within the allowed range is entered
         while (choice < minChoice || choice > menuOptions.size())
         {
-            // If Exit is allowed, show the "0) Exit" option
+            // If Exit is allowed, show the "0) Exit program" option
             if (includeExitOption)
             {
                 System.out.println("0) Exit program");
             }
 
-            // Display the menu options starting from 1 (user-friendly numbering)
+            // Display the menu options starting from 1
             for (int i = 0; i < menuOptions.size(); i++)
             {
                 System.out.println((i + 1) + ") " + menuOptions.get(i));

@@ -111,6 +111,8 @@ public class App
         ArrayList<String> menuOptions = new ArrayList<>();
         menuOptions.add("List all students");
         menuOptions.add("Create new student");
+        menuOptions.add("Edit existing student");
+        menuOptions.add("Delete student from list");
 
         while (true)
         {
@@ -133,6 +135,9 @@ public class App
                     createNewStudent(); // Create a new student
                     break;
                 case 3:
+                    editStudent();
+                case 4:
+                    deleteStudent();
                 default:
                     // If the input doesn't match a valid option
                     System.out.println("Invalid choice, try again.");
@@ -230,6 +235,18 @@ public class App
                 }
             }
         }
+    }
+
+    // Edits a students information in the CSV file
+    private static void editStudent()
+    {
+
+    }
+
+    // Deletes a student from the CSV file
+    private static void deleteStudent()
+    {
+
     }
 }
 
