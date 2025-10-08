@@ -238,11 +238,80 @@ public class App
         }
     }
 
-    // Edits a students information in the CSV file
+    // Edits a student's information in the CSV file
     private static void editStudent()
     {
+        TextUI ui = new TextUI(); // UI helper class for input/output
 
+        // Define menu options
+        ArrayList<String> menuOptions = new ArrayList<>();
+        menuOptions.add("Select student from list");
+        menuOptions.add("Search for student by name");
+
+        while (true)
+        {
+            // Variant to use in edit cases below
+            Student selectedStudent = null;
+
+            // Prompt user for input using TextUI
+            int choice = ui.promptMenu("Edit student", menuOptions, false);
+
+            // Handle the menu choice
+            switch (choice)
+            {
+                case 1:
+                    // Return student selected
+                    selectedStudent = selectStudentFromList();
+                    break; // Don’t return yet — we still need to edit
+                case 2:
+                    // Return student found
+                    selectedStudent = selectStudentBySearch();
+                    break; // Same here — continue to editing
+                default:
+                    System.out.println("Invalid choice, try again.");
+                    continue; // Go back to the start of the loop
+            }
+
+            // If no student was found or selected, try again
+            if (selectedStudent == null)
+            {
+                System.out.println("No student found.");
+                continue; // Go back to the start of the loop
+            }
+
+            // Prompt user for new data (with defaults)
+            String newName = ui.promptString("Enter name: ", selectedStudent.getName());
+            String newHouseName = ui.promptString("Enter house: ", selectedStudent.getHouse().getName());
+            int newAge = ui.promptInt("Enter age: ", selectedStudent.getAge());
+
+            // Find matching house from list of houses
+            House matchingHouse = null;
+            for (House h : houses)
+            {
+                if (h.getName().equalsIgnoreCase(newHouseName))
+                {
+                    matchingHouse = h;
+                    break;
+                }
+            }
+
+            // Update student info
+            selectedStudent.setName(newName);
+            if (matchingHouse != null)
+            {
+                selectedStudent.setHouse(matchingHouse);
+            }
+            else
+            {
+                System.out.println("Unknown house entered. Keeping previous house: " + selectedStudent.getHouse().getName());
+            }
+            selectedStudent.setAge(newAge);
+
+            System.out.println("Student updated successfully!");
+            return; // Exit after editing one student
+        }
     }
+
 
     // Deletes a student from the CSV file
     private static void deleteStudent()
@@ -256,6 +325,9 @@ public class App
 
         while (true)
         {
+            // Variant to use delete cases below
+            Student selectedStudent = null;
+
             // Prompt user for input using TextUI
             int choice = ui.promptMenu("Delete student", menuOptions, false);
 
@@ -264,13 +336,13 @@ public class App
             {
                 case 1:
                     // Return student selected
-                    Student studentToDelete = selectStudentFromList();
+                    selectedStudent = selectStudentFromList();
 
                     // Remove student if found
-                    if (studentToDelete != null)
+                    if (selectedStudent != null)
                     {
-                        students.remove(studentToDelete);
-                        System.out.println("Student deleted: " + studentToDelete.getName());
+                        students.remove(selectedStudent);
+                        System.out.println("Student deleted: " + selectedStudent.getName());
                     }
                     else
                     {
@@ -279,13 +351,13 @@ public class App
                     return; // Go out of delete student once deleted
                 case 2:
                     // Return student found
-                   Student studentSearchDelete =  selectStudentBySearch();
+                   selectedStudent =  selectStudentBySearch();
 
                    // Remove student if found
-                    if ( studentSearchDelete != null)
+                    if ( selectedStudent != null)
                     {
-                        students.remove(studentSearchDelete);
-                        System.out.println("Student deleted: " + studentSearchDelete.getName());
+                        students.remove(selectedStudent);
+                        System.out.println("Student deleted: " + selectedStudent.getName());
                     }
                     else
                     {

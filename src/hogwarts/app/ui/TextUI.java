@@ -126,4 +126,34 @@ public class TextUI
 
         return promptMenuOptions(menuOptions, endWithZero);
     }
+
+    public String promptString(String msg, String defaultValue)
+    {
+        System.out.print(msg + " (" + defaultValue + "): ");
+        String input = scan.nextLine().trim();
+
+        if (input.isEmpty())
+        {
+            return defaultValue;
+        }
+        else
+        {
+           return input;
+        }
+    }
+
+    public int promptInt(String msg, int defaultValue)
+    {
+        System.out.print(msg + " (" + defaultValue + "): ");
+        String input = scan.nextLine().trim();
+
+        if (input.isEmpty())
+        {
+            return defaultValue;
+        }
+        else
+        {
+            return Integer.parseInt(input);
+        }
+    }
 }
