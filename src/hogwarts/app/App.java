@@ -7,7 +7,6 @@ import hogwarts.data.Student;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -173,8 +172,7 @@ public class App
         TextUI ui = new TextUI(); // For user input
 
         // Ask for name
-        System.out.print("Enter student name: ");
-        String name = ui.promptString();
+        String name = ui.promptString("Enter student name: ");
 
         // Ask the user to choose a house
         System.out.println("Choose a house:");
@@ -185,12 +183,11 @@ public class App
         }
 
         // Get the user's choice (returns index)
-        int houseChoice = ui.promptMenuOptions(houseOptions, false);
+        int houseChoice = ui.promptMenuOptions(houseOptions, false) - 1; // subtract 1 because menu is 1-based
         House house = houses.get(houseChoice);
 
         // Ask for age
-        System.out.print("Enter student age: ");
-        int age = ui.promptInt();
+        int age = ui.promptInt("Enter student age: ");
 
         // Create and store the new student
         Student newStudent = new Student(name, house, age);
@@ -281,8 +278,21 @@ public class App
                     }
                     return; // Go out of delete student once deleted
                 case 2:
-                    selectStudentBySearch();
+                    // Return student found
+                   Student studentSearchDelete =  selectStudentBySearch();
+
+                   // Remove student if found
+                    if ( studentSearchDelete != null)
+                    {
+                        students.remove(studentSearchDelete);
+                        System.out.println("Student deleted: " + studentSearchDelete.getName());
+                    }
+                    else
+                    {
+                        System.out.println("No student found.");
+                    }
                     return; // Go out of delete student once deleted
+
                 default:
                     System.out.println("Invalid choice, try again.");
             }
@@ -290,31 +300,57 @@ public class App
     }
 
 
-    private static void selectStudentBySearch()
+    // Prompts the user to search for a student by name.
+    // Returns the first student whose name contains the search string (case-insensitive).
+    // If no student is found, returns null.
+    private static Student selectStudentBySearch()
     {
-        // TASK 7 (where I've come to)
-        TextUI ui = new TextUI();
-        String searchFor = ui.promptString();
+        TextUI ui = new TextUI(); // Create a TextUI object for user input and output
 
-        System.out.println("You have picked by search");
+        String searchFor = ui.promptString("Who are you searching for: ").toLowerCase(); // Ask the user for a search term and convert it to lowercase for case-insensitive comparison
+
+        // Loop through all students in the list
+        for (Student s : students)
+        {
+            // Convert student name to lowercase and check if it contains the search term
+            if (s.getName().toLowerCase().contains(searchFor))
+            {
+                System.out.println("You have picked: " + s.getName());
+                return s; // Return the (first) matching student
+            }
+        }
+        // If no matching student was found, display a message and return null
+        System.out.println("No student found with that name.");
+        return null;
     }
 
+
+     // Displays a numbered list of all students and lets the user select one by index.
+     // Returns the selected Student object.
     private static Student selectStudentFromList()
     {
-        TextUI ui = new TextUI();
-        ArrayList<String> studentNames = new ArrayList<>();
+        TextUI ui = new TextUI(); // Create a TextUI object for handling input/output
+
+        ArrayList<String> studentNames = new ArrayList<>(); // Create a list to store student names for display
+
+        // Add each student's name to the list
         for (Student s : students)
         {
             studentNames.add(s.getName());
         }
 
-        int studentIndex = ui.promptMenu("Students to delete", studentNames, false)-1;
+        // Show the list to the user and prompt for a selection
+        // The '-1' adjusts from 1-based menu numbering to 0-based list indexing
+        int studentIndex = ui.promptMenu("Students to delete", studentNames, false) - 1;
 
+        // Retrieve the selected student using the chosen index
         Student selected = students.get(studentIndex);
 
+        // Confirms the user’s choice
         System.out.println("You picked: " + selected.getName());
 
-        return selected;
+        return selected; // Return the selected Student object
     }
+
 }
 
